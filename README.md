@@ -41,7 +41,6 @@ Antes de realizar el análisis, es fundamental realizar una transformacion y lim
 Distribución porcentual, edad promedio e ingreso mensual entre estudiantes y profesionales.
 
 ```sql
-
 -- ==========================================
 -- TAREA 1: PERFIL DE USUARIOS
 -- ==========================================
@@ -52,5 +51,26 @@ select user_type,count(*) as total_usuarios,
        round(avg(monthly_income),2) as ingreso_promedio
        from ai_uso_impacto
        group by user_type;
-
 ```
+
+![imagen alt](Imagen/P3.PNG)
+
+Los estudiantes representan el 52.67% (158 usuarios, edad promedio 22.8 años) frente al 47.33% de profesionales (142 usuarios, edad promedio 36.5 años), con ingresos mensuales mayores en el grupo profesional.
+
+### Pregunta #2: ¿Cuál es el promedio de horas diarias de uso de IA (AI_Usage_Hours_Per_Day) en estudiantes frente a profesionales?
+Comparación de horas diarias de uso de IA, dedicación al estudio/trabajo y ahorro semanal por grupo.
+
+```sql    
+-- ==========================================
+-- TAREA 2: HORAS DE USO (ESTUDIANTES VS PROFESIONALES)
+-- ==========================================
+
+select user_type, 
+      round(avg(ai_usage_hours_per_day),2) as prom_uso_diario_ia,
+      round(avg(work_or_study_hours_per_day),2) as prom_trab_estudio_hrs,
+      round(avg(time_saved_hours_per_week),2) as prom_ahorro_semanal_hrs,
+      round(avg(satisfaction_score),2) as prom_satisfaccion
+      from ai_uso_impacto
+      group by user_type;
+```
+![imagen alt]
