@@ -223,4 +223,36 @@ group by country
 order by total_usuarios desc , prom_satisfaccion desc
 limit 5;
 ```
+![imagen alt](Imagen/P10.PNG)
+
+India (55 usuarios) y Estados Unidos (34) concentran la mayor cantidad de usuarios, mientras que Canadá destaca por combinar alto uso (3.64 h/día) con alta productividad (5.54) y satisfacción (6.35).
+
+### Pregunta #9:Identificar las profesiones o áreas de estudio con mayor promedio de uso diario de IA o mayor tiempo ahorrado por semana
+Clasificación de usuarios según horas diarias de uso (Bajo, Moderado, Alto) para medir su impacto.
+
+```sql
+
+-- ==========================================
+-- TAREA 9: SEGMENTACIÓN POR INTENSIDAD DE USO DIARIO (BAJO, MODERADO, ALTO)
+-- ==========================================
+
+select
+   case 
+     when ai_usage_hours_per_day < 2 then '1. Bajo (< 2 hrs)'
+     when ai_usage_hours_per_day between 2 and 4 then '2. Moderado (2 - 4 hrs)'
+	 else '3. Alto (> 4 hrs)'
+   end as nivel_uso_ia,
+   count(*) as total_usuarios,
+   round(avg(productivity_score),2) as prom_productividad,
+   round(avg(accuracy_rating),2) as prom_precision,
+   round(avg(time_saved_hours_per_week),2) as prom_ahorro_semanal_hrs,
+   round(
+       sum(case 
+               when lower(trim(would_recommend))= 'yes' then 1
+               else 0 
+               end)*100/count(*),2) as pct_recomendacion
+from  ai_uso_impacto
+group by nivel_uso_ia
+order by nivel_uso_ia;
+```
 ![imagen alt]()
