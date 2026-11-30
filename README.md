@@ -167,4 +167,34 @@ group by profession, user_type
 order by prom_ahorro_semanal_hrs DESC
 limit 5;
 ```
+![imagen alt](Imagen/P8.PNG)
+
+Los perfiles vinculados a creación de contenido, investigación y tecnología —como Digital Content Writer (16.5 h/sem), AI/ML Student (14.9 h/sem) y Content Strategy Manager (13.5 h/sem)— encabezan el ahorro semanal de tiempo
+
+### Pregunta #7:  ¿Existe diferencia en productividad, satisfacción (Satisfaction_Score) y ahorro de tiempo entre quienes pagan por IA (Monthly_AI_Cost > 0) y quienes usan planes gratuitos (Monthly_AI_Cost = 0)?
+Evaluación del nivel de satisfacción y porcentaje de recomendación por tipo de usuario.
+
+```sql
+
+-- ==========================================
+-- TAREA 7: NIVEL DE SATISFACCIÓN Y TASA DE RECOMENDACIÓN POR TIPO DE USUARIO
+-- ==========================================
+
+select 
+   user_type,
+   count(*) as total_usuarios,
+   round(avg(satisfaction_score),2) as prom_satisfaccion,
+   sum(case 
+          when lower(trim(would_recommend)) = 'yes' then 1 
+          else 0 
+          end ) as total_recomiendan,
+	round(
+       sum(case 
+             when lower(trim(would_recommend)) = 'yes' then 1 
+             else 0 
+             end) * 100/count(*),2) as pct_recomendacion
+from ai_uso_impacto
+group by user_type
+order by prom_satisfaccion desc;
+```
 ![imagen alt]()
