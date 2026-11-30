@@ -293,5 +293,7 @@ from ranking_herramientas
 where puesto <= 3
 order by user_type, puesto;
 ```
-![imagen alt]()
+![imagen alt](Imagen/P12.PNG)
+
+ChatGPT y Claude ocupan el primer y segundo lugar tanto en estudiantes como en profesionales; el tercer puesto cambia según el entorno: Claude en profesionales (17 usuarios) y Google Gemini en estudiantes (21 usuarios).
 
