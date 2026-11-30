@@ -93,4 +93,25 @@ select ai_tool,
        group by ai_tool
        order by usuarios desc;
  ```      
+![imagen alt](Imagen/P5.PNG)
+
+ChatGPT lidera ampliamente en adopción (122 usuarios), mientras que Copilot (6.33) y Deepseek (5.73) obtienen los mayores promedios de productividad, y Claude destaca en menor precision (3.29)
+
+### Pregunta #3:  ¿Para qué actividades (AI_Purpose) se utiliza más la IA y cuál presenta mayor tiempo promedio de uso diario?
+Identificación de las actividades más frecuentes para usar IA y su impacto en la productividad.
+
+```sql
+       
+-- ==========================================
+-- TAREA 4: PROPÓSITO DE USO
+-- ==========================================
+
+select ai_purpose,
+      count(*) as  usuarios,
+      round(avg(ai_usage_hours_per_day),2) as prom_uso_hrs,
+      round(avg(productivity_score),2) as prom_productividad
+      from ai_uso_impacto
+      group by ai_purpose
+      order by usuarios desc;
+```
 ![imagen alt]()
