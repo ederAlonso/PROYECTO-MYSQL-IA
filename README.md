@@ -33,3 +33,24 @@ En este análisis, ayudo a saber el uso de la IA con responder lo siguiente:
 ## Limpieza de Datos
 Antes de realizar el análisis, es fundamental realizar una transformacion y limpieza de datos en excel con Power Query
 
+![imagen alt](Imagen/P2.PNG)
+
+## Análisis Exploratorio de Datos (EDA) e Insights
+
+### Pregunta #1:  ¿Cuál es la distribución de usuarios según tipo (Student vs. Professional), país, nivel educativo y género?
+Distribución porcentual, edad promedio e ingreso mensual entre estudiantes y profesionales.
+
+```sql
+
+-- ==========================================
+-- TAREA 1: PERFIL DE USUARIOS
+-- ==========================================
+
+select user_type,count(*) as total_usuarios,
+       round(count(*)*100/sum(count(*)) over(),2) as porcentaje,
+       round(avg(age),1) as edad_promedio,
+       round(avg(monthly_income),2) as ingreso_promedio
+       from ai_uso_impacto
+       group by user_type;
+
+```
