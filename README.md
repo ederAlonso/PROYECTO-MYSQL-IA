@@ -197,4 +197,30 @@ from ai_uso_impacto
 group by user_type
 order by prom_satisfaccion desc;
 ```
+![imagen alt](Imagen/P9.PNG)
+
+Ambos grupos mantienen niveles de satisfacción similares (6.20 en estudiantes y 6.04 en profesionales), pero los profesionales muestran una tasa de recomendación ligeramente superior (72.15% vs. 76.06%).
+
+### Pregunta #8: ¿Cuál es el promedio de Satisfaction_Score por tipo de usuario y qué porcentaje recomienda la herramienta (Would_Recommend = 'Yes')?
+Ranking de los principales países por cantidad de usuarios, horas de uso y satisfacción.
+
+```sql
+
+-- ==========================================
+-- TAREA 8: ANÁLISIS GEOGRÁFICO (TOP PAÍSES POR ADOPCIÓN Y SATISFACCIÓN)
+-- ==========================================
+
+select 
+    country,
+    count(*) as total_usuarios,
+    round(avg(ai_usage_hours_per_day),2) as prom_uso_diario_hrs,
+    round(avg(productivity_score),2) as prom_productividad,
+    round(avg(satisfaction_score),2) as prom_satisfaccion
+from ai_uso_impacto
+where country is not null 
+  and trim(country) <> ''
+group by country
+order by total_usuarios desc , prom_satisfaccion desc
+limit 5;
+```
 ![imagen alt]()
