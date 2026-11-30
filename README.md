@@ -255,4 +255,43 @@ from  ai_uso_impacto
 group by nivel_uso_ia
 order by nivel_uso_ia;
 ```
+![imagen alt](Imagen/P11.PNG)
+
+Existe una relación directa clara: a mayor intensidad de uso diario, mayor impacto. Quienes usan IA más de 4 horas al día casi duplican la productividad (7.03 vs. 3.92) y triplican el ahorro semanal (10.68 h vs. 3.53 h) frente a los usuarios de uso bajo (< 2 h).
+
+### Pregunta #10: Categorizar a los usuarios según su nivel de uso diario de IA (por ejemplo, Bajo, Moderado y Alto) y comparar su productividad promedio y nivel de recomendación en cada categoría.
+Extracción de las tres herramientas líderes en estudiantes y profesionales usando una CTE y DENSE_RANK()
+
+```sql
+
+-- ==========================================
+-- TAREA 10: TOP 3 HERRAMIENTAS DE IA POR TIPO DE USUARIO (CTE + WINDOW FUNCTION)
+-- ==========================================
+
+with ranking_herramientas as (
+   select 
+      user_type,
+      ai_tool,
+      count(*) as total_usuarios,
+      round(avg(productivity_score),2) as prom_productividad,
+      round(avg(satisfaction_score),2) as prom_satisfaccion,
+      dense_rank() over (
+           partition by user_type
+           order by count(*) desc, avg(productivity_score) desc ) as puesto
+   from ai_uso_impacto
+   where  ai_tool is not null
+     and trim(ai_tool) <> ''
+   group by user_type, ai_tool )
+select 
+     user_type,
+    puesto,
+    ai_tool,
+    total_usuarios,
+    prom_productividad,
+    prom_satisfaccion
+from ranking_herramientas
+where puesto <= 3
+order by user_type, puesto;
+```
 ![imagen alt]()
+
