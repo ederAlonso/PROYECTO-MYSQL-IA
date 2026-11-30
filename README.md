@@ -73,4 +73,24 @@ select user_type,
       from ai_uso_impacto
       group by user_type;
 ```
-![imagen alt]
+![imagen alt](Imagen/P4.PNG)
+
+Aunque los profesionales trabajan más horas al día (8.16 h vs. 6.14 h), los estudiantes usan la IA ligeramente más (3.09 h/día vs. 2.79 h/día) y ahorran un poco más de tiempo semanal (6.22 h vs. 5.8 h).
+
+### Pregunta #3: ¿Cuáles son las herramientas de IA más utilizadas en general y qué herramienta lidera en cada tipo de usuario (AI_Tool)?
+Ranking de herramientas más usadas junto con sus promedios de productividad, precisión y satisfacción.
+
+```sql     
+-- ==========================================
+-- TAREA 3: HERRAMIENTAS PREFERIDAS
+-- ==========================================
+
+select ai_tool,
+       count(*) as  usuarios,
+       round(avg(productivity_score),2) as prom_productividad,
+       round(avg(accuracy_rating),2) as prom_presicion
+       from ai_uso_impacto
+       group by ai_tool
+       order by usuarios desc;
+ ```      
+![imagen alt]()
