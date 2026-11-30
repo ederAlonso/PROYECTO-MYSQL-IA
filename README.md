@@ -97,7 +97,7 @@ select ai_tool,
 
 ChatGPT lidera ampliamente en adopción (122 usuarios), mientras que Copilot (6.33) y Deepseek (5.73) obtienen los mayores promedios de productividad, y Claude destaca en menor precision (3.29)
 
-### Pregunta #3:  ¿Para qué actividades (AI_Purpose) se utiliza más la IA y cuál presenta mayor tiempo promedio de uso diario?
+### Pregunta #4:  ¿Para qué actividades (AI_Purpose) se utiliza más la IA y cuál presenta mayor tiempo promedio de uso diario?
 Identificación de las actividades más frecuentes para usar IA y su impacto en la productividad.
 
 ```sql
@@ -113,5 +113,34 @@ select ai_purpose,
       from ai_uso_impacto
       group by ai_purpose
       order by usuarios desc;
+```
+![imagen alt](Imagen/P6.PNG)
+
+Coding (70 usuarios) y Writing (49 usuarios) son los usos más frecuentes, pero Research es la actividad con mayor tiempo de uso diario (3.71 h) y Office Work la que reporta mayor productividad (5.95).
+
+### Pregunta #5: ¿Cómo varían el puntaje de productividad (Productivity_Score) y la calificación de precisión (Accuracy_Rating) según la herramienta de IA o el propósito de uso?
+Comparación de resultados y tasa de recomendación entre usuarios de planes gratuitos y de pago.
+
+```sql
+      
+-- ==========================================
+-- TAREA 5: INVERSIÓN VS. IMPACTO (GRATIS VS PAGO)
+-- ==========================================
+
+select 
+    case 
+      when monthly_ai_cost > 0 then 'De pago (> $0)'
+      else 'Gratuito ($0)'
+      end as plan_ia,
+	count(*) as usuarios,
+    round(avg(productivity_score),2) as prom_productividad,
+    round(avg(satisfaction_score),2) as prom_satisfaccion,
+    round(avg(time_saved_hours_per_week),2) as prom_ahorro_semanal_hrs,
+    round(avg(case 
+                when would_recommend = 'Yes' then 100.0
+                else 0
+                end),1) as pct_recomienda
+from ai_uso_impacto
+group by plan_ia;
 ```
 ![imagen alt]()
