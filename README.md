@@ -143,4 +143,28 @@ select
 from ai_uso_impacto
 group by plan_ia;
 ```
+![imagen alt](Imagen/P7.PNG)
+
+Pagar por una herramienta no garantiza mejores resultados percibidos: los usuarios gratuitos (145) reportan mayor productividad (5.29 vs. 4.89), satisfacción (6.22 vs. 6.03) y tasa de recomendación (77.9% vs. 70.3%) con un ahorro semanal casi idéntico (6.02 h).
+
+### Pregunta #6:¿Cuántas horas a la semana (Time_Saved_Hours_Per_Week) ahorran en promedio los usuarios y cómo se compara este ahorro frente a sus horas de estudio o trabajo (Work_or_Study_Hours_Per_Day)?
+Ranking de las ocupaciones con mayor promedio de ahorro de tiempo semanal mediante funciones de ventana.
+
+```sql
+
+-- ==========================================
+-- TAREA 6: TOP PROFESIONES POR AHORRO DE TIEMPO
+-- ==========================================
+
+select profession,
+       user_type,
+       count(*) as usuarios,
+       round(avg(time_saved_hours_per_week),2) as prom_ahorro_semanal_hrs,
+	   DENSE_RANK() OVER (ORDER BY AVG(time_saved_hours_per_week) DESC) AS ranking_ahorro
+from ai_uso_impacto
+WHERE profession IS NOT NULL AND profession <> ''
+group by profession, user_type
+order by prom_ahorro_semanal_hrs DESC
+limit 5;
+```
 ![imagen alt]()
